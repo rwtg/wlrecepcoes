@@ -14,7 +14,7 @@ const faqGroups = [
       },
       {
         question: 'Qual é o valor informado para a locação?',
-        answer: 'O valor informado é R$ 650. Ele pode mudar; confirme o preço atualizado com a equipe antes de pagar.',
+        answer: 'O valor é R$ 650. Ele pode mudar; confirme o preço atualizado com a equipe antes de pagar.',
       },
       {
         question: 'Como funciona o sinal para reservar?',
