@@ -14,19 +14,19 @@ const faqGroups = [
       },
       {
         question: 'Qual é o valor informado para a locação?',
-        answer: 'O valor é R$ 650. Ele pode mudar; confirme o preço atualizado com a equipe antes de pagar.',
+        answer: 'O valor informado para a locação é R$ 650, mas pode mudar. Confirme com a equipe o preço atualizado, o que está incluído e se há custos adicionais antes de fechar a reserva.',
       },
       {
         question: 'Como funciona o sinal para reservar?',
-        answer: 'Para reservar, é necessário pagar 50% do valor da locação. Confirme o valor vigente com a equipe antes de pagar o sinal.',
+        answer: 'A orientação informada é pagar 50% do valor da locação como sinal. Confirme com a equipe o valor atualizado, os meios de pagamento e quando a reserva será considerada confirmada antes de fazer o pagamento.',
       },
       {
         question: 'Como funcionam cancelamentos e reagendamentos?',
-        answer: 'As condições de cancelamento e reagendamento, Pergunte à equipe antes de fechar a reserva.',
+        answer: 'As regras de cancelamento e reagendamento devem ser confirmadas diretamente com a equipe antes do pagamento. Peça que as condições aplicáveis à sua reserva sejam informadas por escrito.'
       },
       {
         question: 'Quais são o horário e a duração da locação?',
-        answer: 'O atendimento funciona todos os dias, das 8h às 17h. Os horários de início e término e a duração de cada evento devem ser combinados com a equipe.',
+        answer: 'O horário informado para atendimento é todos os dias, das 8h às 17h. Esse horário não define a duração da locação: combine com a equipe os horários de início e término do evento antes de fechar a reserva.',
       },
       {
         question: 'Qual é a capacidade do espaço?',
@@ -47,7 +47,7 @@ const faqGroups = [
       },
       {
         question: 'O espaço tem acessibilidade?',
-        answer: 'Sim. Entrada, estacionamento e banheiro acessíveis.',
+        answer: 'O espaço informa que tem entrada, estacionamento e banheiro acessíveis. Se você precisar de alguma adaptação específica, confirme os detalhes com a equipe antes do evento.',
       },
       {
         question: 'Buffet, decoração ou som estão incluídos?',
@@ -59,7 +59,7 @@ const faqGroups = [
       },
       {
         question: 'O site guarda a data e o número de convidados?',
-        answer: 'Não. O site não salva esses dados. Ao consultar, ele prepara a mensagem e abre o WhatsApp para você revisar e enviar.',
+        answer: 'Não. O site não armazena a data nem o número de convidados. Ao tocar em consultar, ele prepara uma mensagem e abre o WhatsApp; você revisa e decide se deseja enviá-la. Depois do envio, os dados são tratados pelo WhatsApp e pela equipe, conforme as respectivas políticas de privacidade.'
       },
     ],
   },
