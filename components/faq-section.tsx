@@ -6,31 +6,31 @@ const faqGroups = [
     questions: [
       {
         question: 'Como consulto uma data para o meu evento?',
-        answer: 'Escolha a data e o tipo de evento no calendário do site e envie a consulta pelo WhatsApp. A equipe verifica a disponibilidade e orienta os próximos passos.',
+        answer: 'Escolha a data e o tipo de evento no calendário e envie sua consulta para a gente pelo WhatsApp. Nós verificamos a disponibilidade e explicamos os próximos passos.'
       },
       {
         question: 'Enviar a consulta já confirma a reserva?',
-        answer: 'Não. O envio é apenas uma consulta: não confirma disponibilidade nem bloqueia a data. Aguarde a confirmação da equipe pelo WhatsApp antes de considerar a reserva concluída.',
+        answer: 'Ainda não. Quando você nos envia a consulta, nós verificamos a disponibilidade, mas a data não fica reservada. Nossa equipe confirma a reserva pelo WhatsApp.'
       },
       {
         question: 'Qual é o valor informado para a locação?',
-        answer: 'O valor informado para a locação é R$ 650, mas pode mudar. Confirme com a equipe o preço atualizado, o que está incluído e se há custos adicionais antes de fechar a reserva.',
+        answer: 'O valor informado da nossa locação é R$ 650, mas pode mudar. Fale com a gente para confirmar o preço atualizado, o que está incluído e se há custos adicionais antes de fechar a reserva.'
       },
       {
         question: 'Como funciona o sinal para reservar?',
-        answer: 'A orientação informada é pagar 50% do valor da locação como sinal. Confirme com a equipe o valor atualizado, os meios de pagamento e quando a reserva será considerada confirmada antes de fazer o pagamento.',
+        answer: 'Para reservar, pedimos um sinal de 50% do valor da locação. Antes de pagar, fale com a gente para confirmar o valor atualizado, as formas de pagamento e quando confirmaremos sua reserva.'
       },
       {
         question: 'Como funcionam cancelamentos e reagendamentos?',
-        answer: 'As regras de cancelamento e reagendamento devem ser confirmadas diretamente com a equipe antes do pagamento. Peça que as condições aplicáveis à sua reserva sejam informadas por escrito.'
+        answer: 'As condições de cancelamento e reagendamento variam conforme a reserva. Antes de pagar, fale com a gente e peça que as condições aplicáveis ao seu evento sejam informadas por escrito.'
       },
       {
         question: 'Quais são o horário e a duração da locação?',
-        answer: 'O horário informado para atendimento é todos os dias, das 8h às 17h. Esse horário não define a duração da locação: combine com a equipe os horários de início e término do evento antes de fechar a reserva.',
+        answer: 'Nosso atendimento funciona todos os dias, das 8h às 17h. Esse horário não define a duração da locação; fale com a gente para combinar os horários de início e término da sua festa.'
       },
       {
         question: 'Qual é a capacidade do espaço?',
-        answer: 'A capacidade média é de 120 pessoas; esse número não é uma lotação máxima garantida. Informe a quantidade de convidados à equipe para confirmar se o espaço atende ao formato da sua festa.',
+        answer: 'Nossa capacidade média informada é de 120 pessoas, mas esse número não é uma lotação máxima garantida. Conte para a gente quantas pessoas pretende receber e confirmamos se o espaço atende ao formato da sua festa.'
       },
     ],
   },
@@ -39,27 +39,27 @@ const faqGroups = [
     questions: [
       {
         question: 'O que há na estrutura do Espaço WL?',
-        answer: 'A estrutura inclui piscina com ducha externa, área coberta e climatizada, mini palco, cozinha completa, churrasqueira, mesas e cadeiras, Wi-Fi e três banheiros, sendo um acessível.',
+        answer: 'Nosso espaço conta com piscina e ducha externa, área coberta e climatizada, mini palco, cozinha completa, churrasqueira, mesas e cadeiras, Wi-Fi e três banheiros, incluindo um acessível.'
       },
       {
         question: 'Que tipos de evento posso realizar?',
-        answer: 'O espaço recebe aniversários infantis e adultos, festas de 15 anos, confraternizações, chá revelação, chá de lingerie e festas temáticas.',
+        answer: 'Recebemos aniversários infantis e adultos, festas de 15 anos, confraternizações, chás revelação e de lingerie, além de festas temáticas.'
       },
       {
         question: 'O espaço tem acessibilidade?',
-        answer: 'O espaço informa que tem entrada, estacionamento e banheiro acessíveis. Se você precisar de alguma adaptação específica, confirme os detalhes com a equipe antes do evento.',
+        answer: 'Nosso espaço conta com entrada, estacionamento e banheiro acessíveis. Se você precisar de alguma adaptação específica, fale com a gente para confirmarmos os detalhes antes do evento.'
       },
       {
         question: 'Buffet, decoração ou som estão incluídos?',
-        answer: 'Confirme disponibilidade e condições diretamente com a equipe antes de fechar o evento.',
+        answer: 'Os serviços de buffet, decoração e som dependem da disponibilidade e das condições do evento. Fale com a gente para confirmar o que podemos oferecer para a sua festa.'
       },
       {
         question: 'Quais formas de pagamento são aceitas?',
-        answer: 'O espaço aceita cartões de crédito e débito. Consulte a equipe sobre outras formas de pagamento e condições da reserva.',
+        answer: 'Aceitamos cartões de crédito e débito. Para consultar outras formas de pagamento e as condições da reserva, fale com a gente.'
       },
       {
         question: 'O site guarda a data e o número de convidados?',
-        answer: 'Não. O site não armazena a data nem o número de convidados. Ao tocar em consultar, ele prepara uma mensagem e abre o WhatsApp; você revisa e decide se deseja enviá-la. Depois do envio, os dados são tratados pelo WhatsApp e pela equipe, conforme as respectivas políticas de privacidade.'
+        answer: 'Não armazenamos a data nem o número de convidados neste site. Ao tocar em consultar, preparamos uma mensagem e abrimos o WhatsApp para você revisar e decidir se deseja enviá-la. Se você enviar, nós receberemos esses dados para atender sua consulta; o WhatsApp também trata as informações conforme a própria política de privacidade.'
       },
     ],
   },
@@ -73,7 +73,7 @@ export default function FaqSection() {
           <p className="eyebrow">Perguntas frequentes</p>
           <h2 id="faq-title">Dúvidas sobre<br /><em>a reserva?</em></h2>
           <div className="faq-intro-copy">
-            <p>Veja as condições informadas e confirme o preço vigente, cancelamento e disponibilidade com a equipe.</p>
+            <p>Tem dúvidas sobre valores, disponibilidade ou condições da reserva? Fale com a gente pelo WhatsApp; nossa equipe ajuda você a organizar os detalhes.</p>
             <a className="text-link dark-link faq-contact" href="https://wa.me/5581996703456?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20reserva%20do%20Espa%C3%A7o%20WL." target="_blank" rel="noreferrer">
               <MessageCircle aria-hidden="true" /> Fale com a equipe
             </a>
