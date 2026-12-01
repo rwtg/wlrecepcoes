@@ -1,4 +1,8 @@
-title: 'Reserva e atendimento',
+import { ChevronDown, MessageCircle } from 'lucide-react'
+
+const faqGroups = [
+  {
+    title: 'Reserva e atendimento',
     questions: [
       {
         question: 'Como consulto uma data para o meu evento?',
@@ -60,6 +64,11 @@ title: 'Reserva e atendimento',
     ],
   },
 ]
+
+export default function FaqSection() {
+  return (
+    <section className="faq-section" id="duvidas" aria-labelledby="faq-title">
+      <div className="section-wrap faq-layout">
         <div className="faq-intro">
           <p className="eyebrow">Perguntas frequentes</p>
           <h2 id="faq-title">Dúvidas sobre<br /><em>a reserva?</em></h2>
@@ -69,3 +78,26 @@ title: 'Reserva e atendimento',
               <MessageCircle aria-hidden="true" /> Fale com a equipe
             </a>
           </div>
+        </div>
+        <div className="faq-groups">
+          {faqGroups.map((group, groupIndex) => (
+            <section className="faq-group" aria-labelledby={`faq-group-${groupIndex}`} key={group.title}>
+              <h3 id={`faq-group-${groupIndex}`}>{group.title}</h3>
+              <div className="faq-items">
+                {group.questions.map(({ question, answer }) => (
+                  <details className="faq-item" key={question}>
+                    <summary>
+                      <span>{question}</span>
+                      <ChevronDown aria-hidden="true" />
+                    </summary>
+                    <div className="faq-answer"><p>{answer}</p></div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
