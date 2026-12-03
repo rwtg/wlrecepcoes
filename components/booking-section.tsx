@@ -167,7 +167,7 @@ export default function BookingSection() {
                     <div className="is-deposit"><dt>Sinal para reservar ({DEPOSIT_PERCENT}%)</dt><dd>{formatBRL(DEPOSIT_AMOUNT)}</dd></div>
                     <div><dt>Restante</dt><dd>{formatBRL(REMAINING_AMOUNT)}</dd></div>
                   </dl>
-                  <p className="booking-note">O restante é combinado com a equipe. O valor da locação pode mudar; a equipe confirma na conversa.</p>
+                  <p className="booking-note">O restante combinamos com você pelo WhatsApp. O valor da locação pode mudar; confirmamos tudo na conversa.</p>
 
                   {hasPix ? (
                     <div className="pix-box">
@@ -191,7 +191,7 @@ export default function BookingSection() {
                   ) : (
                     <div className="pix-box is-missing">
                       <div className="pix-title"><QrCode aria-hidden="true" /> Sinal via Pix: {formatBRL(DEPOSIT_AMOUNT)}</div>
-                      <p>Peça a chave Pix para a equipe e pague o sinal para segurar a data.</p>
+                      <p>Peça a nossa chave Pix pelo WhatsApp e pague o sinal para segurar a sua data.</p>
                       <a className="text-link dark-link" href={askPixLink} target="_blank" rel="noreferrer">Pedir a chave Pix <ArrowUpRight aria-hidden="true" /></a>
                     </div>
                   )}
@@ -260,7 +260,7 @@ export default function BookingSection() {
                       <span>WhatsApp aberto com a mensagem pronta. Falta só anexar o comprovante do Pix e enviar. Não abriu? <a href={sentUrl} target="_blank" rel="noreferrer">Toque aqui</a>.</span>
                     </p>
                   ) : (
-                    <p className="booking-note bk-wide">A mensagem abre pronta no WhatsApp; é só anexar o comprovante e enviar. A data fica reservada quando a equipe confirmar o pagamento. Seus dados vão direto para a equipe e não ficam guardados neste site.</p>
+                    <p className="booking-note bk-wide">A mensagem abre pronta no WhatsApp; é só anexar o comprovante e enviar. Sua data fica reservada quando confirmarmos o pagamento. Seus dados chegam direto para nós e não ficam guardados neste site.</p>
                   )}
                 </form>
               </>

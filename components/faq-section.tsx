@@ -12,7 +12,7 @@ const faqGroups = [
       },
       {
         question: 'Escolher a data no calendário já garante a reserva?',
-        answer: 'Ainda não. A data só fica reservada depois que nossa equipe confere o Pix do sinal e confirma pelo WhatsApp.'
+        answer: 'Ainda não. A data só fica reservada depois que conferimos o Pix do sinal e confirmamos com você pelo WhatsApp.'
       },
       {
         question: 'Qual é o valor informado para a locação?',
@@ -20,7 +20,7 @@ const faqGroups = [
       },
       {
         question: 'Como funciona o sinal para reservar?',
-        answer: `Para reservar, pedimos um sinal de ${DEPOSIT_PERCENT}% do valor da locação (${formatBRL(DEPOSIT_AMOUNT)}), pago por Pix no ato da reserva. A chave aparece no calendário depois que você escolhe a data. O restante é combinado com a equipe.`
+        answer: `Para reservar, pedimos um sinal de ${DEPOSIT_PERCENT}% do valor da locação (${formatBRL(DEPOSIT_AMOUNT)}), pago por Pix no ato da reserva. A chave aparece no calendário depois que você escolhe a data. O restante combinamos com você.`
       },
       {
         question: 'Como funcionam cancelamentos e reagendamentos?',
