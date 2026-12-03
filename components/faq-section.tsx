@@ -1,24 +1,26 @@
 import { ChevronDown, MessageCircle } from 'lucide-react'
+import { DEPOSIT_AMOUNT, DEPOSIT_PERCENT, TOTAL_PRICE } from '@/lib/booking-config'
+import { formatBRL } from '@/lib/br'
 
 const faqGroups = [
   {
     title: 'Reserva e atendimento',
     questions: [
       {
-        question: 'Como consulto uma data para o meu evento?',
-        answer: 'Escolha a data e o tipo de evento no calendário e envie sua consulta para a gente pelo WhatsApp. Nós verificamos a disponibilidade e explicamos os próximos passos.'
+        question: 'Como reservo uma data para o meu evento?',
+        answer: `Escolha um dia livre no calendário, pague o sinal de ${DEPOSIT_PERCENT}% por Pix e preencha os dados do contrato. Ao enviar, o WhatsApp abre com a mensagem pronta; é só anexar o comprovante do Pix e mandar. O restante do atendimento acontece por lá.`
       },
       {
-        question: 'Enviar a consulta já confirma a reserva?',
-        answer: 'Ainda não. Quando você nos envia a consulta, nós verificamos a disponibilidade, mas a data não fica reservada. Nossa equipe confirma a reserva pelo WhatsApp.'
+        question: 'Escolher a data no calendário já garante a reserva?',
+        answer: 'Ainda não. A data só fica reservada depois que nossa equipe confere o Pix do sinal e confirma pelo WhatsApp.'
       },
       {
         question: 'Qual é o valor informado para a locação?',
-        answer: 'O valor informado da nossa locação é R$ 650, mas pode mudar. Fale com a gente para confirmar o preço atualizado, o que está incluído e se há custos adicionais antes de fechar a reserva.'
+        answer: `O valor informado da nossa locação é ${formatBRL(TOTAL_PRICE)}, mas pode mudar. Fale com a gente para confirmar o preço atualizado, o que está incluído e se há custos adicionais antes de fechar a reserva.`
       },
       {
         question: 'Como funciona o sinal para reservar?',
-        answer: 'Para reservar, pedimos um sinal de 50% do valor da locação. Antes de pagar, fale com a gente para confirmar o valor atualizado, as formas de pagamento e quando confirmaremos sua reserva.'
+        answer: `Para reservar, pedimos um sinal de ${DEPOSIT_PERCENT}% do valor da locação (${formatBRL(DEPOSIT_AMOUNT)}), pago por Pix no ato da reserva. A chave aparece no calendário depois que você escolhe a data. O restante é combinado com a equipe.`
       },
       {
         question: 'Como funcionam cancelamentos e reagendamentos?',
@@ -55,11 +57,11 @@ const faqGroups = [
       },
       {
         question: 'Quais formas de pagamento são aceitas?',
-        answer: 'Aceitamos cartões de crédito e débito. Para consultar outras formas de pagamento e as condições da reserva, fale com a gente.'
+        answer: 'O sinal da reserva é pago por Pix. Aceitamos também cartões de crédito e débito; para saber como pagar o restante, fale com a gente.'
       },
       {
-        question: 'O site guarda a data e o número de convidados?',
-        answer: 'Não armazenamos a data nem o número de convidados neste site. Ao tocar em consultar, preparamos uma mensagem e abrimos o WhatsApp para você revisar e decidir se deseja enviá-la. Se você enviar, nós receberemos esses dados para atender sua consulta; o WhatsApp também trata as informações conforme a própria política de privacidade.'
+        question: 'O site guarda meu nome, CPF e demais dados?',
+        answer: 'Não. Nome, CPF, data, tipo de evento e número de convidados não são armazenados neste site. Ao enviar, preparamos uma mensagem e abrimos o WhatsApp para você revisar antes de mandar. Se você enviar, nós recebemos esses dados para preparar o contrato; o WhatsApp também trata as informações conforme a própria política de privacidade.'
       },
     ],
   },
