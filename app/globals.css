@@ -373,7 +373,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .bk-field { display: flex; min-width: 0; flex-direction: column; gap: 7px; }
 .bk-wide { grid-column: 1 / -1; }
 .bk-field label { color: var(--wl-blue); font-size: 12px; font-weight: 600; }
-.bk-field input:not([type='checkbox']), .bk-field select { width: 100%; min-width: 0; height: 46px; border: 1px solid rgba(26, 74, 127, .28); border-radius: 0; background: white; color: var(--wl-ink); padding: 0 12px; font: inherit; font-size: 14px; }
+.bk-field input:not([type='checkbox']), .bk-field select { width: 100%; min-width: 0; height: 46px; border: 1px solid rgba(26, 74, 127, .28); border-radius: 0; background: white; color: var(--wl-ink); padding: 0 12px; font: inherit; font-size: 16px; }
 .bk-field input[readonly] { background: #eef4fb; border-color: var(--wl-line); color: #3f5470; cursor: default; text-overflow: ellipsis; }
 .bk-field [aria-invalid='true'] { border-color: var(--wl-danger); }
 .bk-error { margin: 0; color: var(--wl-danger); font-size: 12px; line-height: 1.5; }
