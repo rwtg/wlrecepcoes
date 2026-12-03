@@ -135,8 +135,12 @@ export default function BookingSection() {
     ]
     const url = waLink(lines.join('\n'))
     setSentUrl(url)
-    // Se o navegador bloquear a janela, o link "Toque aqui" abaixo continua disponível.
-    window.open(url, '_blank', 'noopener,noreferrer')
+        // No celular, o navegador bloqueia janelas abertas depois de uma espera; por isso vamos direto para o WhatsApp.
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      window.location.href = url
+    } else {
+      window.open(url, '_blank', 'noopener,noreferrer')
+    }
   }
 
   const maxDate = today ? addMonths(today, MAX_MONTHS_AHEAD) : ''
