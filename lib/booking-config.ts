@@ -26,6 +26,13 @@ export const PIX = {
   holderName: '',
 }
 
+/**
+ * Por quantas horas a data fica segurada esperando o pagamento do sinal.
+ * Depois disso ela volta a ficar livre sozinha. Se passar de 25, ajuste também
+ * o prazo máximo em firestore.rules.
+ */
+export const HOLD_HOURS = 24
+
 /** Quantos meses à frente o calendário deixa o cliente navegar. */
 export const MAX_MONTHS_AHEAD = 18
 

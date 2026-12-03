@@ -3,12 +3,15 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { ArrowUpRight, Check, Copy, MessageCircle, QrCode } from 'lucide-react'
 import BookingCalendar from '@/components/booking-calendar'
-import { reservedDateSet } from '@/lib/datas-reservadas'
+import { firebaseEnabled } from '@/lib/firebase'
+import { segurarData } from '@/lib/reservas'
+import { useDatasOcupadas } from '@/lib/use-datas-ocupadas'
 import { addMonths, formatBRL, isValidCpf, longDate, maskCpf, toISO } from '@/lib/br'
 import {
   DEPOSIT_AMOUNT,
   DEPOSIT_PERCENT,
   EVENT_TYPES,
+  HOLD_HOURS,
   MAX_MONTHS_AHEAD,
   PIX,
   REMAINING_AMOUNT,
@@ -16,7 +19,7 @@ import {
   WHATSAPP_NUMBER,
 } from '@/lib/booking-config'
 
-type Errors = Partial<Record<'name' | 'cpf' | 'eventType' | 'guests' | 'paid', string>>
+type Errors = Partial<Record<'name' | 'cpf' | 'eventType' | 'guests', string>>
 
 const waLink = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 
@@ -27,15 +30,27 @@ export default function BookingSection() {
   const [cpf, setCpf] = useState('')
   const [eventType, setEventType] = useState('')
   const [guests, setGuests] = useState('')
-  const [paid, setPaid] = useState(false)
   const [attempted, setAttempted] = useState(false)
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle')
   const [sentUrl, setSentUrl] = useState('')
+  const [sending, setSending] = useState(false)
+  const [notice, setNotice] = useState('')
+  const [heldDate, setHeldDate] = useState('')
+  const { ocupadas, estado } = useDatasOcupadas()
   const detailsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => { setToday(toISO(new Date())) }, [])
 
   const hasPix = PIX.key.trim().length > 0
+
+  // Se outra pessoa pegar a data enquanto esta pessoa preenche o formulário, a escolha é desfeita.
+  useEffect(() => {
+    if (selected && selected !== heldDate && ocupadas.has(selected)) {
+      setSelected('')
+      setSentUrl('')
+      setNotice('Essa data acabou de ser reservada por outra pessoa. Escolha outra data no calendário.')
+    }
+  }, [ocupadas, selected, heldDate])
 
   function validate(): Errors {
     const next: Errors = {}
@@ -44,7 +59,6 @@ export default function BookingSection() {
     if (!isValidCpf(cpf)) next.cpf = 'CPF inválido. Confira os 11 números.'
     if (!eventType) next.eventType = 'Escolha o tipo de evento.'
     if (guests && (!Number.isSafeInteger(Number(guests)) || Number(guests) < 1)) next.guests = 'Use um número inteiro maior que zero.'
-    if (hasPix && !paid) next.paid = 'Marque depois de fazer o Pix do sinal.'
     return next
   }
 
@@ -52,12 +66,13 @@ export default function BookingSection() {
   const errors = useMemo<Errors>(
     () => (attempted ? validate() : {}),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [attempted, name, cpf, eventType, guests, paid],
+    [attempted, name, cpf, eventType, guests],
   )
 
   function handleSelect(iso: string) {
     setSelected(iso)
     setSentUrl('')
+    setNotice('')
     if (typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches) {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       requestAnimationFrame(() => detailsRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }))
@@ -74,16 +89,34 @@ export default function BookingSection() {
     window.setTimeout(() => setCopied('idle'), 3500)
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (sending) return
     setAttempted(true)
     const found = validate()
-    const order = ['name', 'cpf', 'eventType', 'guests', 'paid'] as const
+    const order = ['name', 'cpf', 'eventType', 'guests'] as const
     const firstInvalid = order.find((key) => found[key])
     if (firstInvalid || !selected) {
       if (firstInvalid) document.getElementById(`bk-${firstInvalid}`)?.focus()
       return
     }
+
+    // Segura a data no banco ANTES de abrir o WhatsApp. Se alguém chegou antes, a data já está ocupada.
+    setSending(true)
+    setNotice('')
+    const result = await segurarData(selected)
+    setSending(false)
+    if (result === 'ocupada') {
+      setSelected('')
+      setSentUrl('')
+      setNotice('Essa data acabou de ser reservada por outra pessoa. Escolha outra data no calendário.')
+      return
+    }
+    if (result === 'erro') {
+      setNotice('Não conseguimos segurar a data agora. Confira sua internet e tente de novo.')
+      return
+    }
+    if (result === 'ok') setHeldDate(selected)
 
     const lines = [
       'Olá! Quero reservar o Espaço WL. Seguem os dados para o contrato:',
@@ -94,14 +127,15 @@ export default function BookingSection() {
       `*Tipo de evento:* ${eventType}`,
       ...(guests ? [`*Convidados (estimado):* ${guests}`] : []),
       `*Valor da locação:* ${formatBRL(TOTAL_PRICE)}`,
-      `*Valor pago (sinal de ${DEPOSIT_PERCENT}%):* ${formatBRL(DEPOSIT_AMOUNT)}`,
+      `*Sinal (${DEPOSIT_PERCENT}%):* ${formatBRL(DEPOSIT_AMOUNT)}`,
       '',
       hasPix
-        ? 'Vou enviar o comprovante do Pix em anexo nesta conversa.'
+        ? 'Vou pagar o sinal no Pix e enviar o comprovante em anexo nesta conversa.'
         : 'Ainda preciso da chave Pix para pagar o sinal.',
     ]
     const url = waLink(lines.join('\n'))
     setSentUrl(url)
+    // Se o navegador bloquear a janela, o link "Toque aqui" abaixo continua disponível.
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 
@@ -116,8 +150,8 @@ export default function BookingSection() {
           <h2 id="booking-title">Veja as datas livres<br /><em>e garanta a sua.</em></h2>
           <ol className="booking-steps">
             <li><span>1</span> Escolha o dia no calendário</li>
-            <li><span>2</span> Pague o sinal de {DEPOSIT_PERCENT}% no Pix</li>
-            <li><span>3</span> Envie os dados e o comprovante pelo WhatsApp</li>
+            <li><span>2</span> Envie os dados: a data fica segurada por {HOLD_HOURS}h</li>
+            <li><span>3</span> Pague o sinal de {DEPOSIT_PERCENT}% no Pix e mande o comprovante no WhatsApp</li>
           </ol>
         </header>
 
@@ -128,10 +162,14 @@ export default function BookingSection() {
               <h3>Escolha a data</h3>
             </div>
             {today ? (
-              <BookingCalendar today={today} maxDate={maxDate} reserved={reservedDateSet} selected={selected} onSelect={handleSelect} />
+              <BookingCalendar today={today} maxDate={maxDate} reserved={ocupadas} selected={selected} onSelect={handleSelect} />
             ) : (
               <div className="cal-placeholder" aria-hidden="true" />
             )}
+            {estado === 'offline' && firebaseEnabled && (
+              <p className="booking-note" role="status">Não conseguimos atualizar as datas em tempo real. Confirmaremos a disponibilidade no WhatsApp.</p>
+            )}
+            {notice && <p className="bk-error" role="alert">{notice}</p>}
             <noscript>
               <p className="booking-note">Ative o JavaScript para ver o calendário ou <a href={waLink('Olá! Gostaria de saber quais datas estão disponíveis no Espaço WL.')}>pergunte as datas pelo WhatsApp</a>.</p>
             </noscript>
@@ -230,7 +268,7 @@ export default function BookingSection() {
                   </div>
 
                   <div className="bk-field">
-                    <label htmlFor="bk-amount">Valor pago (sinal)</label>
+                    <label htmlFor="bk-amount">Sinal (valor do Pix)</label>
                     <input id="bk-amount" type="text" readOnly value={formatBRL(DEPOSIT_AMOUNT)} />
                   </div>
 
@@ -240,27 +278,18 @@ export default function BookingSection() {
                     {errors.guests && <p className="bk-error" id="bk-guests-err">{errors.guests}</p>}
                   </div>
 
-                  {hasPix && (
-                    <div className="bk-field bk-wide bk-check">
-                      <label>
-                        <input id="bk-paid" type="checkbox" checked={paid} onChange={(e) => setPaid(e.target.checked)} aria-invalid={errors.paid ? true : undefined} aria-describedby={errors.paid ? 'bk-paid-err' : undefined} />
-                        <span>Já fiz o Pix do sinal e vou anexar o comprovante no WhatsApp.</span>
-                      </label>
-                      {errors.paid && <p className="bk-error" id="bk-paid-err">{errors.paid}</p>}
-                    </div>
-                  )}
 
-                  <button className="button button-dark bk-submit" type="submit">
-                    <MessageCircle aria-hidden="true" /> Enviar dados pelo WhatsApp <ArrowUpRight aria-hidden="true" />
+                  <button className="button button-dark bk-submit" type="submit" disabled={sending}>
+                    <MessageCircle aria-hidden="true" /> {sending ? 'Segurando a data…' : 'Enviar dados pelo WhatsApp'} <ArrowUpRight aria-hidden="true" />
                   </button>
 
                   {sentUrl ? (
                     <p className="bk-sent" role="status">
                       <Check aria-hidden="true" />
-                      <span>WhatsApp aberto com a mensagem pronta. Falta só anexar o comprovante do Pix e enviar. Não abriu? <a href={sentUrl} target="_blank" rel="noreferrer">Toque aqui</a>.</span>
+                      <span>Data segurada por {HOLD_HOURS} horas. O WhatsApp abriu com a mensagem pronta: pague o sinal no Pix, anexe o comprovante e envie. Não abriu? <a href={sentUrl} target="_blank" rel="noreferrer">Toque aqui</a>.</span>
                     </p>
                   ) : (
-                    <p className="booking-note bk-wide">A mensagem abre pronta no WhatsApp; é só anexar o comprovante e enviar. Sua data fica reservada quando confirmarmos o pagamento. Seus dados chegam direto para nós e não ficam guardados neste site.</p>
+                    <p className="booking-note bk-wide">A mensagem abre pronta no WhatsApp. Ao enviar, sua data fica segurada por {HOLD_HOURS} horas para você pagar o sinal; depois disso, sem pagamento, ela volta a ficar livre. Seus dados chegam direto para nós; no site fica registrada só a data.</p>
                   )}
                 </form>
               </>
