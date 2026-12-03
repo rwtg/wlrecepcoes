@@ -25,7 +25,7 @@ const venueStructuredData = {
     opens: '08:00',
     closes: '17:00',
   }],
-  paymentAccepted: 'Credit card, debit card',
+  paymentAccepted: 'Credit card, debit card, Pix',
   sameAs: ['https://www.instagram.com/espacow.l/'],
 }
 

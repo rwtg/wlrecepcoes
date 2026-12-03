@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import DateInquirySection from '@/components/date-inquiry'
+import BookingSection from '@/components/booking-section'
 import FaqSection from '@/components/faq-section'
 import {
   ArrowDown,
@@ -41,7 +41,7 @@ function SiteHeader() {
         <a href="#duvidas">FAQ</a>
       </nav>
       <a className="header-cta" href="#consulta">
-        Consulte uma data <ArrowUpRight aria-hidden="true" />
+        Veja as datas <ArrowUpRight aria-hidden="true" />
       </a>
       <details className="mobile-menu">
         <summary><span className="menu-mark" aria-hidden="true"><i /><i /><i /></span>Menu</summary>
@@ -67,7 +67,7 @@ function HeroSection() {
         <h1 id="hero-title">Festas e encontros<br /><em>em Igarassu.</em></h1>
         <p className="hero-copy">Piscina, salão climatizado e área coberta para aniversários e confraternizações.</p>
         <div className="hero-actions">
-          <a className="button button-light" href="#consulta">Consultar uma data <ArrowUpRight aria-hidden="true" /></a>
+          <a className="button button-light" href="#consulta">Ver datas disponíveis <ArrowUpRight aria-hidden="true" /></a>
           <a className="text-link hero-link" href="#espaco">Ver o espaço <ArrowDown aria-hidden="true" /></a>
         </div>
       </div>
@@ -83,7 +83,7 @@ function IntroSection() {
       <div className="intro-main">
         <h2>Aniversários, encontros<br /><em>e confraternizações.</em></h2>
         <div className="intro-copy">
-          <p>A WL tem piscina, salão climatizado e área coberta para receber família, amigos e colegas. Veja a estrutura e consulte uma data pelo WhatsApp.</p>
+          <p>A WL tem piscina, salão climatizado e área coberta para receber família, amigos e colegas. Veja a estrutura, confira as datas livres no calendário e reserve online.</p>
           <a className="text-link dark-link" href={whatsappUrl} target="_blank" rel="noreferrer">Tirar uma dúvida <ArrowUpRight aria-hidden="true" /></a>
         </div>
       </div>
@@ -245,7 +245,7 @@ function ContactSection() {
       <div className="contact-inner section-wrap">
         <div className="contact-kicker"><span className="contact-dot" /> Fale direto com a equipe</div>
         <h2>Vamos conversar<br /><em>sobre sua festa?</em></h2>
-        <p>Chame pelo WhatsApp para consultar a data e combinar os detalhes.</p>
+        <p>Chame pelo WhatsApp para tirar dúvidas e combinar os detalhes da sua festa.</p>
         <a className="button button-light contact-button" href={whatsappUrl} target="_blank" rel="noreferrer"><Phone aria-hidden="true" /> Fale com a gente no WhatsApp <ArrowRight aria-hidden="true" /></a>
       </div>
     </section>
@@ -278,7 +278,7 @@ export default function WlSite() {
         <TourSection />
         <ReviewSection />
         <LocationSection />
-        <DateInquirySection />
+        <BookingSection />
         <FaqSection />
         <ContactSection />
       </main>
