@@ -11,6 +11,22 @@ type Conexao = 'carregando' | 'ok' | 'negado' | 'erro'
 
 const horario = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
 
+function formatarDataDigitada(valor: string) {
+  const numeros = valor.replace(/\D/g, '').slice(0, 8)
+  if (numeros.length <= 2) return numeros
+  if (numeros.length <= 4) return `${numeros.slice(0, 2)}/${numeros.slice(2)}`
+  return `${numeros.slice(0, 2)}/${numeros.slice(2, 4)}/${numeros.slice(4)}`
+}
+
+function converterDataDigitada(valor: string) {
+  const partes = valor.match(/^(\d{2})\/(\d{2})\/(\d{4})$/)
+  if (!partes) return ''
+  const [, dia, mes, ano] = partes
+  const data = new Date(Number(ano), Number(mes) - 1, Number(dia), 12)
+  if (data.getFullYear() !== Number(ano) || data.getMonth() !== Number(mes) - 1 || data.getDate() !== Number(dia)) return ''
+  return `${ano}-${mes}-${dia}`
+}
+
 export default function AdminPage() {
   const [user, setUser] = useState<AdminUser | null | undefined>(undefined)
   const [lista, setLista] = useState<Reserva[]>([])
@@ -19,6 +35,7 @@ export default function AdminPage() {
   const [agora, setAgora] = useState(() => Date.now())
   const [mostrarPassadas, setMostrarPassadas] = useState(false)
   const [novaData, setNovaData] = useState('')
+  const [novaDataDigitada, setNovaDataDigitada] = useState('')
   const [novaNota, setNovaNota] = useState('')
   const [aviso, setAviso] = useState('')
   const [ocupado, setOcupado] = useState('')
@@ -63,11 +80,13 @@ export default function AdminPage() {
   }
 
   async function bloquear() {
-    if (!novaData) { setAviso('Escolha a data que deseja bloquear.'); return }
+    if (!novaData) { setAviso('Digite uma data válida no formato dd/mm/aaaa.'); return }
+    if (novaData < hoje) { setAviso('Escolha uma data de hoje em diante.'); return }
     await executar('nova', async () => {
       await confirmar(novaData)
       if (novaNota.trim()) await salvarNota(novaData, novaNota)
       setNovaData('')
+      setNovaDataDigitada('')
       setNovaNota('')
     }, 'Não foi possível bloquear a data. Confira sua conexão e a permissão desta conta.')
   }
@@ -122,7 +141,22 @@ export default function AdminPage() {
             <h2>Bloquear uma data</h2>
             <p>Para dias fechados direto pelo WhatsApp ou por outro motivo. A observação só você vê.</p>
             <div className="adm-add">
-              <label>Data<input type="date" value={novaData} min={hoje} onChange={(e) => setNovaData(e.target.value)} /></label>
+              <label>Data
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  value={novaDataDigitada}
+                  maxLength={10}
+                  placeholder="dd/mm/aaaa"
+                  aria-describedby="adm-date-help"
+                  onChange={(e) => {
+                    const formatada = formatarDataDigitada(e.target.value)
+                    setNovaDataDigitada(formatada)
+                    setNovaData(converterDataDigitada(formatada))
+                  }}
+                />
+                <small id="adm-date-help">Digite, por exemplo, 24/12/2026.</small>
+              </label>
               <label>Observação (opcional)<input type="text" value={novaNota} maxLength={300} onChange={(e) => setNovaNota(e.target.value)} placeholder="Ex.: Maria, aniversário" /></label>
               <button type="button" className="button button-dark" onClick={bloquear} disabled={ocupado === 'nova'}>Bloquear data</button>
             </div>
