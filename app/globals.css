@@ -567,3 +567,45 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* ---------- Painel /admin ---------- */
+.adm { max-width: 860px; margin: 0 auto; padding: 36px 20px 80px; color: var(--wl-ink); }
+.adm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.adm-head h1 { margin: 8px 0 0; color: var(--wl-blue); font-family: 'DM Serif Display', Georgia, serif; font-size: 38px; font-weight: 400; letter-spacing: -.5px; }
+.adm-user { display: flex; align-items: center; gap: 12px; color: #3f5470; font-size: 13px; }
+.adm-card { margin: 0 0 18px; padding: 22px 24px; background: var(--wl-paper); border: 1px solid var(--wl-line); }
+.adm-card h2 { margin: 0 0 6px; color: var(--wl-blue); font-family: inherit; font-size: 16px; font-weight: 600; letter-spacing: normal; line-height: 1.3; }
+.adm-card p { margin: 0 0 14px; color: #546680; font-size: 13px; line-height: 1.6; }
+.adm-signin { border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; }
+.adm-ghost { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 1px solid rgba(26, 74, 127, .3); background: white; color: var(--wl-blue); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.adm-ghost:hover { background: var(--wl-sky); }
+.adm-ghost svg, .adm-actions .button svg { width: 15px; height: 15px; }
+.adm-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+.adm-summary div { display: grid; gap: 2px; padding: 16px 18px; background: var(--wl-blue); color: white; }
+.adm-summary strong { font-family: 'DM Serif Display', Georgia, serif; font-size: 34px; font-weight: 400; line-height: 1; }
+.adm-summary span { color: rgba(255, 255, 255, .8); font-size: 12px; }
+.adm-add { display: grid; grid-template-columns: 170px 1fr auto; gap: 12px; align-items: end; }
+.adm-add label, .adm-note { font-size: 12px; font-weight: 600; color: var(--wl-blue); }
+.adm-add label { display: grid; gap: 6px; }
+.adm-add input, .adm-note { height: 44px; min-width: 0; border: 1px solid rgba(26, 74, 127, .28); border-radius: 0; background: white; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; color: var(--wl-ink); }
+.adm-add .button { border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; }
+.adm-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.adm-toggle { display: inline-flex; align-items: center; gap: 8px; color: #3f5470; font-size: 12px; cursor: pointer; }
+.adm-list { display: grid; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
+.adm-item { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--wl-line); border-left: 4px solid var(--wl-accent); background: white; }
+.adm-item.is-ok { border-left-color: var(--wl-blue); background: #eef4fb; }
+.adm-item.is-old { border-left-color: #9aa9bd; opacity: .8; }
+.adm-info { display: grid; gap: 6px; min-width: 0; }
+.adm-info strong { color: var(--wl-blue); font-size: 15px; }
+.adm-info strong::first-letter { text-transform: uppercase; }
+.adm-badge { color: #3f5470; font-size: 12px; font-weight: 600; }
+.adm-note { height: 38px; font-size: 14px; }
+.adm-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.adm-actions .button { min-height: 40px; padding: 0 14px; border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+.adm button:focus-visible, .adm input:focus-visible { outline: 2px solid var(--wl-blue); outline-offset: 2px; }
+@media (max-width: 680px) {
+  .adm { padding: 24px 16px 60px; }
+  .adm-add { grid-template-columns: 1fr; }
+  .adm-item { grid-template-columns: 1fr; }
+  .adm-actions { justify-content: flex-start; }
+}
