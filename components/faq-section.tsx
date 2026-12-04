@@ -1,5 +1,5 @@
 import { ChevronDown, MessageCircle } from 'lucide-react'
-import { DEPOSIT_AMOUNT, DEPOSIT_PERCENT, TOTAL_PRICE } from '@/lib/booking-config'
+import { DEPOSIT_PERCENT, HOLD_HOURS, PRICES } from '@/lib/booking-config'
 import { formatBRL } from '@/lib/br'
 
 const faqGroups = [
@@ -8,23 +8,23 @@ const faqGroups = [
     questions: [
       {
         question: 'Como reservo uma data para o meu evento?',
-        answer: `Escolha um dia livre no calendário, pague o sinal de ${DEPOSIT_PERCENT}% por Pix e preencha os dados do contrato. Ao enviar, o WhatsApp abre com a mensagem pronta; é só anexar o comprovante do Pix e mandar. O restante do atendimento acontece por lá.`
+        answer: `Escolha um dia livre no calendário e a área que você quer, e preencha os dados do contrato. Ao enviar, nós seguramos a data por ${HOLD_HOURS} horas e abrimos o WhatsApp com a mensagem pronta. Aí é só pagar o sinal de ${DEPOSIT_PERCENT}% por Pix e mandar o comprovante para a gente. Terminamos o atendimento por lá.`
       },
       {
         question: 'Escolher a data no calendário já garante a reserva?',
-        answer: 'Ainda não. A data só fica reservada depois que conferimos o Pix do sinal e confirmamos com você pelo WhatsApp.'
+        answer: `Escolher a data ainda não garante. Quando você envia os dados, nós seguramos o dia por ${HOLD_HOURS} horas para você pagar o sinal. A reserva fica confirmada quando conferimos o seu Pix e avisamos você pelo WhatsApp. Se o pagamento não chegar nesse prazo, o dia volta a ficar livre no calendário.`
       },
       {
-        question: 'Qual é o valor informado para a locação?',
-        answer: `O valor informado da nossa locação é ${formatBRL(TOTAL_PRICE)}, mas pode mudar. Fale com a gente para confirmar o preço atualizado, o que está incluído e se há custos adicionais antes de fechar a reserva.`
+        question: 'Qual é o valor da diária?',
+        answer: `Nossos valores são por diária e já incluem a taxa de limpeza. Na área externa, cobramos ${formatBRL(PRICES.externa.semana)} de segunda a quinta e ${formatBRL(PRICES.externa.especial)} de sexta a domingo e feriados. Na área interna + externa, cobramos ${formatBRL(PRICES.completa.semana)} de segunda a quinta e ${formatBRL(PRICES.completa.especial)} de sexta a domingo e feriados. No calendário, ao escolher a data, você já vê o nosso valor para o dia.`
       },
       {
         question: 'Como funciona o sinal para reservar?',
-        answer: `Para reservar, pedimos um sinal de ${DEPOSIT_PERCENT}% do valor da locação (${formatBRL(DEPOSIT_AMOUNT)}), pago por Pix no ato da reserva. A chave aparece no calendário depois que você escolhe a data. O restante combinamos com você.`
+        answer: `Para reservar a data, nós pedimos um sinal de ${DEPOSIT_PERCENT}% do valor da diária, pago por Pix. A nossa chave aparece no calendário depois que você escolhe a data e a área. O restante você paga para a gente até o dia do evento.`
       },
       {
         question: 'Como funcionam cancelamentos e reagendamentos?',
-        answer: 'As condições de cancelamento e reagendamento variam conforme a reserva. Antes de pagar, fale com a gente e peça que as condições aplicáveis ao seu evento sejam informadas por escrito.'
+        answer: 'Depois que confirmamos a reserva, cobramos uma taxa para alterar a data. Se você desistir, nós não reembolsamos o valor pago. Para saber o valor da taxa de alteração, fale com a gente.'
       },
       {
         question: 'Quais são o horário e a duração da locação?',
@@ -53,15 +53,15 @@ const faqGroups = [
       },
       {
         question: 'Buffet, decoração ou som estão incluídos?',
-        answer: 'Os serviços de buffet, decoração e som dependem da disponibilidade e das condições do evento. Fale com a gente para confirmar o que podemos oferecer para a sua festa.'
+        answer: 'Nossos serviços de buffet, decoração e som dependem da disponibilidade e das condições do evento. Fale com a gente para confirmarmos o que podemos oferecer para a sua festa.'
       },
       {
         question: 'Quais formas de pagamento são aceitas?',
-        answer: 'O sinal da reserva é pago por Pix. Aceitamos também cartões de crédito e débito; para saber como pagar o restante, fale com a gente.'
+        answer: 'Nós recebemos o sinal da reserva por Pix. O restante você paga até o dia do evento, e também aceitamos cartões de crédito e débito. Para combinar como vai pagar o restante, fale com a gente.'
       },
       {
         question: 'O site guarda meu nome, CPF e demais dados?',
-        answer: 'Não. Nome, CPF, data, tipo de evento e número de convidados não são armazenados neste site. Ao enviar, preparamos uma mensagem e abrimos o WhatsApp para você revisar antes de mandar. Se você enviar, nós recebemos esses dados para preparar o contrato; o WhatsApp também trata as informações conforme a própria política de privacidade.'
+        answer: 'Guardamos no site só a data que você escolheu, para bloquear o dia no calendário. Seu nome, CPF, tipo de evento e número de convidados não ficam guardados aqui: nós preparamos uma mensagem e abrimos o WhatsApp para você revisar antes de enviar. Se você enviar, nós recebemos esses dados para preparar o contrato; o WhatsApp também trata as informações conforme a própria política de privacidade.'
       },
     ],
   },

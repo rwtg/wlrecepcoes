@@ -1,4 +1,4 @@
-import { collection, doc, onSnapshot, setDoc, Timestamp } from 'firebase/firestore'
+import { collection, doc, getDocFromServer, onSnapshot, setDoc, Timestamp } from 'firebase/firestore'
 import { getDb } from '@/lib/firebase'
 import { HOLD_HOURS } from '@/lib/booking-config'
 
@@ -48,6 +48,21 @@ export function estaOcupada(r: Reserva, agora: number) {
 
 export type ResultadoSegurar = 'ok' | 'ocupada' | 'erro' | 'desligado'
 
+/** Confere no servidor se a data realmente está ocupada por outra pessoa. */
+async function dataEstaOcupadaNoServidor(db: NonNullable<ReturnType<typeof getDb>>, iso: string) {
+  const snap = await getDocFromServer(doc(db, 'reservas', iso))
+  if (!snap.exists()) return false
+  const data = snap.data() as { status?: unknown; expiraEm?: unknown }
+  return estaOcupada(
+    {
+      id: iso,
+      status: typeof data.status === 'string' ? data.status : '',
+      expiraEm: data.expiraEm instanceof Timestamp ? data.expiraEm.toMillis() : null,
+    },
+    Date.now(),
+  )
+}
+
 /**
  * Segura a data. É atômico: se duas pessoas tentarem ao mesmo tempo, o banco
  * recusa a segunda (permission-denied), pois a data já existe e não venceu.
@@ -63,6 +78,18 @@ export async function segurarData(iso: string): Promise<ResultadoSegurar> {
     return 'ok'
   } catch (error) {
     const code = (error as { code?: string }).code
-    return code === 'permission-denied' ? 'ocupada' : 'erro'
+    if (code !== 'permission-denied') {
+      console.error('[reservas] falha ao segurar a data:', error)
+      return 'erro'
+    }
+    // "permission-denied" também acontece quando as regras do Firestore não estão publicadas
+    // ou estão diferentes de firestore.rules. Só diz "ocupada" se a data estiver mesmo ocupada.
+    try {
+      if (await dataEstaOcupadaNoServidor(db, iso)) return 'ocupada'
+    } catch {
+      /* cai no erro genérico abaixo */
+    }
+    console.error('[reservas] o Firestore recusou a gravação, mas a data está livre. Confira se as regras de firestore.rules foram publicadas no console do Firebase.', error)
+    return 'erro'
   }
 }
