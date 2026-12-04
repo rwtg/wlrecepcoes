@@ -17,9 +17,9 @@ Fluxo do cliente: escolhe a data, vê o valor e o sinal, paga o Pix, preenche no
 - As regras de segurança ficam em `firestore.rules`. **Sempre que mudarem, é preciso colar o arquivo em Firebase > Firestore > Regras e clicar em Publicar.**
 - Variáveis na Vercel: `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID` (e, opcional, `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`).
 
-## Painel da equipe (`/admin`)
+## Painel da equipe (`/gestao-wl-30kfv1`)
 
-Endereço: `seu-site/admin` (não aparece no Google). Entra com Google e permite:
+Endereço: `seu-site/gestao-wl-30kfv1` (não aparece no Google). Entra com Google e permite:
 **Pix recebido** (a data passa a *reservada*), **Liberar** uma data, **bloquear** um dia fechado direto pelo WhatsApp e anotar uma observação (só o administrador vê).
 
 Para ativar:

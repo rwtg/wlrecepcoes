@@ -568,7 +568,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
-/* ---------- Painel /admin ---------- */
+/* ---------- Painel /gestao-wl-30kfv1 ---------- */
 .adm { max-width: 860px; margin: 0 auto; padding: 36px 20px 80px; color: var(--wl-ink); }
 .adm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
 .adm-head h1 { margin: 8px 0 0; color: var(--wl-blue); font-family: 'DM Serif Display', Georgia, serif; font-size: 38px; font-weight: 400; letter-spacing: -.5px; }

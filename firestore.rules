@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // E-mails (Google) que podem usar o painel /admin. Acrescente o da cliente na lista,
+    // E-mails (Google) que podem usar o painel /gestao-wl-30kfv1. Acrescente o da cliente na lista,
     // separado por vírgula, e publique as regras de novo.
     function isAdmin() {
       return request.auth != null
@@ -23,7 +23,7 @@ service cloud.firestore {
       allow read: if true;
 
       // Qualquer pessoa pode segurar uma data que ainda não existe no banco.
-      allow create: if dia.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') && dadosValidos();
+      allow create: if dia.matches('^20[2-3][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$') && dadosValidos();
 
       // ...ou retomar uma retenção que já venceu.
       allow update: if resource.data.status == 'segurada'

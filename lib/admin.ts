@@ -3,7 +3,7 @@ import { GoogleAuthProvider, getAuth, onAuthStateChanged, signInWithPopup, signO
 import { getDb, getFirebaseApp } from '@/lib/firebase'
 import type { Reserva } from '@/lib/reservas'
 
-/** Funções do painel /admin. As regras do Firestore (firestore.rules) decidem quem pode gravar. */
+/** Funções do painel /gestao-wl-30kfv1. As regras do Firestore (firestore.rules) decidem quem pode gravar. */
 
 export type AdminUser = { email: string | null; name: string | null }
 
